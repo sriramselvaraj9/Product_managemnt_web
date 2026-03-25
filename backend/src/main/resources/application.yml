@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: product-management-api
+  
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  
+  h2:
+    console:
+      enabled: true
+  
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+jwt:
+  secret: mySecretKeyForJWTAuthenticationWithProductManagementSystem2024ThiSIsSuperLongAndSecure
+  expiration: 86400000
+
+logging:
+  level:
+    root: INFO
+    com.busybrains: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
